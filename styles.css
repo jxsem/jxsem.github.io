@@ -1,0 +1,288 @@
+:root {
+    --bg: #f4f1ec;
+    --surface: #fdfcfa;
+    --ink: #1f1d1a;
+    --muted: #4a463f;
+    --accent: #2b2824;
+    --accent-2: #6b4a2b;
+    --line: #d8d2c7;
+    --menu-bg: rgba(253, 252, 250, 0.95);
+    --shadow: 0 4px 14px rgba(31, 29, 26, 0.12);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #1a1917;
+        --surface: #252320;
+        --ink: #ece8e1;
+        --muted: #b5afa5;
+        --accent: #f1ede6;
+        --accent-2: #dcbf97;
+        --line: #3d3a35;
+        --menu-bg: rgba(26, 25, 23, 0.95);
+        --shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+    }
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--ink);
+}
+
+h1,
+h2,
+h3 {
+    color: var(--accent);
+}
+
+strong {
+    color: var(--accent-2);
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    line-height: 1.6;
+    scroll-behavior: smooth;
+}
+
+a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    color: var(--accent);
+}
+
+a:hover {
+    color: var(--accent-2);
+}
+
+#menu {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 9999;
+    background-color: var(--menu-bg);
+    border-bottom: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+#menu ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+}
+
+#menu li {
+    margin: 0.5rem;
+}
+
+#menu a {
+    color: var(--ink);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+#menu a:hover {
+    color: var(--accent-2);
+    text-decoration: underline;
+}
+
+#principal h1 {
+    display: flex;
+    text-align: center;
+    justify-content: center;
+    margin-top: 60px;
+    margin-bottom: 30px;
+}
+
+#principal {
+    text-align: center;
+    margin: 40px;
+}
+
+#reflection h2,
+#lifeline h2 {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+#reflection article {
+    background: var(--surface);
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    padding: 15px 20px;
+    margin-top: 20px;
+}
+
+#reflection,
+#lifeline {
+    margin-left: 20px;
+    margin-right: 20px;
+    padding: 20px;
+}
+
+
+/* ---------- Timeline ---------- */
+.timeline {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* central vertical line */
+.timeline::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 3px;
+    margin-left: -1.5px;
+    background: var(--accent);
+}
+
+.timeline ul {
+    list-style: none;
+    padding: 20px 0;
+}
+
+.timeline li {
+    position: relative;
+    width: 50%;
+    box-sizing: border-box;
+    padding: 0 40px;
+    margin-bottom: 30px;
+}
+
+/* dot on the line */
+.timeline li::after {
+    content: "";
+    position: absolute;
+    top: 24px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 3px solid var(--accent-2);
+    z-index: 1;
+}
+
+.timeline li > div {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 15px 20px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+}
+
+.timeline li > div p + p {
+    margin-top: 10px;
+}
+
+/* alternate sides: odd left, even right */
+.timeline li:nth-child(odd) {
+    left: 0;
+}
+
+.timeline li:nth-child(odd)::after {
+    right: -8px;
+}
+
+.timeline li:nth-child(even) {
+    left: 50%;
+}
+
+.timeline li:nth-child(even)::after {
+    left: -8px;
+}
+
+/* scroll reveal (only when JS is running) */
+.js .timeline li {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.js .timeline li.in-view {
+    opacity: 1;
+    transform: none;
+}
+
+@media (max-width: 700px) {
+    .timeline::before {
+        left: 20px;
+    }
+
+    .timeline li,
+    .timeline li:nth-child(even) {
+        width: 100%;
+        left: 0;
+        padding: 0 0 0 50px;
+    }
+
+    .timeline li:nth-child(odd)::after,
+    .timeline li:nth-child(even)::after {
+        left: 12px;
+        right: auto;
+    }
+}
+
+.timeline h3 {
+    margin-bottom: 8px;
+}
+
+section[id] {
+    scroll-margin-top: 60px;
+}
+
+#close-btn {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: var(--accent);
+    font-weight: bold;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--surface);
+    color: var(--ink);
+    padding: 8px;
+    z-index: 10000;
+}
+
+.skip-link:focus {
+    left: 0;
+}
+
+footer {
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+    text-align: center;
+    padding: 30px 20px;
+}
+
+#contact{
+    margin: 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        scroll-behavior: auto;
+    }
+
+    .js .timeline li {
+        transition: none;
+        transform: none;
+    }
+}
