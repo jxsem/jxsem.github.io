@@ -153,7 +153,7 @@ a:hover {
     transform: translateY(0)
 }
 
-/*PSEUDOELEMENTO EL ANTES Y EL DESPUES DEL TIMELINE*/
+/*PSEUDOELEMENTO EL ANTES (circulo) Y EL DESPUES (linea) DEL TIMELINE*/
 .timeline li::before{
     position: absolute;
     top: 0;
