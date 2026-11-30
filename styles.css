@@ -43,7 +43,7 @@ strong {
     padding: 0;
     margin: 0;
     box-sizing: border-box;
-    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-family: Arial, Helvetica, sans-serif;
     line-height: 1.6;
     scroll-behavior: smooth;
 }
@@ -127,118 +127,60 @@ a:hover {
     padding: 20px;
 }
 
-
-/* ---------- Timeline ---------- */
+/*TIMELINE*/
 .timeline {
-    position: relative;
-    max-width: 900px;
+    max-width: 700px;
     margin: 0 auto;
 }
+.timeline ul {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    list-style: none;
+    gap: 2rem; /*ESPACIADO ENTRE LISTAS (tarjetas)*/
+}
 
-/* central vertical line */
-.timeline::before {
-    content: "";
+.timeline li{
+    position: relative;
+    opacity: 0; /*<- hace que esté totalmente transparente, se prepara así para animarlo con js*/
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    padding-left: 30px;
+    flex-shrink: 0;
+}
+.timeline li.is-visible{
+    opacity: 1;
+    transform: translateY(0)
+}
+
+/*PSEUDOELEMENTO EL ANTES Y EL DESPUES DEL TIMELINE*/
+.timeline li::before{
     position: absolute;
     top: 0;
-    bottom: 0;
-    left: 50%;
-    width: 3px;
-    margin-left: -1.5px;
-    background: var(--accent);
-}
-
-.timeline ul {
-    list-style: none;
-    padding: 20px 0;
-}
-
-.timeline li {
-    position: relative;
-    width: 50%;
-    box-sizing: border-box;
-    padding: 0 40px;
-    margin-bottom: 30px;
-}
-
-/* dot on the line */
-.timeline li::after {
+    left: 0;
     content: "";
-    position: absolute;
-    top: 24px;
     width: 16px;
     height: 16px;
-    border-radius: 50%;
-    background: var(--bg);
-    border: 3px solid var(--accent-2);
+    background-color: #000000;
+    border-radius: 999px;
+    z-index: 2;
+}
+.timeline li::after{
+    position: absolute;
+    content: "";
+    background-color: #000000;
+    width: 2px;
+    height: calc(100% + 2rem); /*ancho de la linea de tiempo*/
+    left: 7px;
+    top: 0px;
     z-index: 1;
 }
 
-.timeline li > div {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    padding: 15px 20px;
+.timeline ul li > div {
+    background-color: #e0d1ba94;
+    padding: 10px;
     border-radius: 10px;
-    box-shadow: var(--shadow);
-}
-
-.timeline li > div p + p {
-    margin-top: 10px;
-}
-
-/* alternate sides: odd left, even right */
-.timeline li:nth-child(odd) {
-    left: 0;
-}
-
-.timeline li:nth-child(odd)::after {
-    right: -8px;
-}
-
-.timeline li:nth-child(even) {
-    left: 50%;
-}
-
-.timeline li:nth-child(even)::after {
-    left: -8px;
-}
-
-/* scroll reveal (only when JS is running) */
-.js .timeline li {
-    opacity: 0;
-    transform: translateY(40px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
-}
-
-.js .timeline li.in-view {
-    opacity: 1;
-    transform: none;
-}
-
-@media (max-width: 700px) {
-    .timeline::before {
-        left: 20px;
-    }
-
-    .timeline li,
-    .timeline li:nth-child(even) {
-        width: 100%;
-        left: 0;
-        padding: 0 0 0 50px;
-    }
-
-    .timeline li:nth-child(odd)::after,
-    .timeline li:nth-child(even)::after {
-        left: 12px;
-        right: auto;
-    }
-}
-
-.timeline h3 {
-    margin-bottom: 8px;
-}
-
-section[id] {
-    scroll-margin-top: 60px;
+    box-shadow: 10px 5px 5px #e0d6c8b7
 }
 
 #close-btn {
@@ -274,15 +216,4 @@ footer {
 
 #contact{
     margin: 20px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    * {
-        scroll-behavior: auto;
-    }
-
-    .js .timeline li {
-        transition: none;
-        transform: none;
-    }
 }
